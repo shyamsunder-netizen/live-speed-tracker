@@ -36,7 +36,7 @@ const CONFIG = {
   },
   station: {
     label: 'AT STATION',
-    icon: 'train-station' as const,
+    icon: 'map-marker-check' as const,
     bgColor: 'rgba(0, 180, 216, 0.15)',
     borderColor: '#00B4D8',
     textColor: '#67D6F0',

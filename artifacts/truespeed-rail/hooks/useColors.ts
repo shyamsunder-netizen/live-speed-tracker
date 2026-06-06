@@ -16,6 +16,5 @@ import colors from "@/constants/colors";
  */
 export function useColors() {
   // TrueSpeed Rail is a cockpit/HUD app — always dark regardless of system setting
-  const palette = (colors as Record<string, typeof colors.light>).dark ?? colors.light;
-  return { ...palette, radius: colors.radius };
+  return { ...colors.dark, radius: colors.radius };
 }
