@@ -3,7 +3,8 @@ import { useGnss } from "@/context/GnssContext";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Play, Square, Crosshair, Signal, Gauge, AlertTriangle, AlertCircle, Clock } from "lucide-react";
+import { Play, Square, Crosshair, Signal, Gauge, AlertTriangle, Clock } from "lucide-react";
+import Speedometer from "@/components/Speedometer";
 
 function formatDuration(ms: number) {
   const totalSeconds = Math.floor(ms / 1000);
@@ -65,30 +66,24 @@ export default function Dashboard() {
         </div>
       )}
 
-      {/* Main Speed Display */}
+      {/* Main Speed Display — Speedometer */}
       <Card className="border-border/50 shadow-md relative overflow-hidden bg-card/80 backdrop-blur-sm">
-        <CardContent className="p-6 flex flex-col items-center justify-center min-h-[220px]">
-          {gnss.isTracking ? (
-            gnss.isReliable ? (
-              <div className="flex flex-col items-center">
-                <div className="text-[5rem] font-bold leading-none tracking-tighter tabular-nums text-foreground">
-                  {gnss.speedKmh.toFixed(1)}
-                </div>
-                <div className="text-muted-foreground font-medium tracking-widest mt-2 uppercase text-sm">
-                  km/h
-                </div>
-              </div>
-            ) : (
-              <div className="flex flex-col items-center text-center px-4">
-                <AlertCircle className="text-destructive mb-4" size={48} />
-                <div className="text-xl font-bold text-destructive mb-1 uppercase tracking-wider">Low GPS Confidence</div>
-                <div className="text-muted-foreground text-sm">Speed reading suppressed until accuracy improves.</div>
-              </div>
-            )
-          ) : (
-            <div className="flex flex-col items-center text-muted-foreground">
-              <Signal size={48} className="mb-4 opacity-50" />
-              <div className="text-lg font-medium">Tracking Offline</div>
+        <CardContent className="p-4 flex flex-col items-center">
+          <Speedometer
+            speedKmh={gnss.speedKmh}
+            confidence={gnss.confidence}
+            isTracking={gnss.isTracking}
+            isReliable={gnss.isReliable}
+          />
+          {!gnss.isTracking && (
+            <div className="flex items-center gap-2 text-muted-foreground text-sm -mt-2 mb-2">
+              <Signal size={14} className="opacity-50" />
+              <span>Tap Start Tracking to begin</span>
+            </div>
+          )}
+          {gnss.isTracking && !gnss.isReliable && (
+            <div className="text-xs text-destructive/80 text-center -mt-2 mb-2">
+              Speed suppressed — accuracy too low ({gnss.accuracyM.toFixed(0)} m)
             </div>
           )}
         </CardContent>
