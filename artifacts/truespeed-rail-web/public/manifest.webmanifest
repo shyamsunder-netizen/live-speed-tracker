@@ -1,0 +1,26 @@
+{
+  "name": "TrueSpeed Rail",
+  "short_name": "TrueSpeed",
+  "description": "Precision GPS train speed measurement. Real-time Doppler velocity with confidence scoring.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#06060F",
+  "theme_color": "#06060F",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["utilities", "travel"],
+  "lang": "en"
+}

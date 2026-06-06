@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/truespeed-rail-web/"
+title = "TrueSpeed Rail PWA"
+version = "1.0.0"
+id = "artifacts/truespeed-rail-web"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/truespeed-rail-web/" ]
+localPort = 19870
+
+[services.development]
+run = "pnpm --filter @workspace/truespeed-rail-web run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/truespeed-rail-web", "run", "build" ]
+publicDir = "artifacts/truespeed-rail-web/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19870"
+BASE_PATH = "/truespeed-rail-web/"
