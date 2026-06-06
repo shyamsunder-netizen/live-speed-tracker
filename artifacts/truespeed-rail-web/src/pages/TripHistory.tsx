@@ -1,7 +1,8 @@
 import { useGnss } from "@/context/GnssContext";
+import { useSettings } from "@/context/SettingsContext";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Download, Trash2, Route, Clock, Calendar, Gauge } from "lucide-react";
+import { Download, Trash2, Route, Clock, Calendar, Gauge, FileJson } from "lucide-react";
 
 function formatDuration(ms: number) {
   const totalSeconds = Math.floor(ms / 1000);
@@ -13,18 +14,31 @@ function formatDuration(ms: number) {
 
 export default function TripHistory() {
   const { trips, deleteTrip, clearTrips, exportCSV, exportJSON } = useGnss();
+  const { speedUnit } = useSettings();
+
+  const handleClearAll = () => {
+    if (window.confirm("Are you sure you want to delete all trips? This cannot be undone.")) {
+      clearTrips();
+    }
+  };
+
+  const speedUnitLabel = speedUnit === "mph" ? "mph" : "km/h";
+  const convertSpeed = (kmh: number) => speedUnit === "mph" ? kmh * 0.621371 : kmh;
 
   return (
     <div className="flex-1 flex flex-col p-4 gap-4 w-full max-w-md mx-auto">
       <div className="flex justify-between items-center mb-2">
-        <h1 className="text-xl font-bold tracking-tight text-primary uppercase">Logbook</h1>
+        <h1 className="text-xl font-bold tracking-tight text-primary uppercase">JOURNEY LOG</h1>
         
         {trips.length > 0 && (
           <div className="flex gap-2">
             <Button size="sm" variant="outline" onClick={exportCSV} data-testid="button-export-csv" title="Export CSV" className="h-8 w-8 p-0">
               <Download size={14} />
             </Button>
-            <Button size="sm" variant="destructive" onClick={clearTrips} data-testid="button-clear-trips" title="Clear All" className="h-8 w-8 p-0">
+            <Button size="sm" variant="outline" onClick={exportJSON} data-testid="button-export-json" title="Export JSON" className="h-8 w-8 p-0">
+              <FileJson size={14} />
+            </Button>
+            <Button size="sm" variant="destructive" onClick={handleClearAll} data-testid="button-clear-trips" title="Clear All" className="h-8 w-8 p-0">
               <Trash2 size={14} />
             </Button>
           </div>
@@ -77,13 +91,13 @@ export default function TripHistory() {
                     <div className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider flex items-center gap-1.5">
                       <Gauge size={10} /> Max Speed
                     </div>
-                    <div className="font-mono font-medium">{trip.maxSpeedKmh.toFixed(1)} km/h</div>
+                    <div className="font-mono font-medium">{convertSpeed(trip.maxSpeedKmh).toFixed(1)} {speedUnitLabel}</div>
                   </div>
                   <div className="flex flex-col gap-1">
                     <div className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider flex items-center gap-1.5">
                       <Gauge size={10} /> Avg Speed
                     </div>
-                    <div className="font-mono font-medium">{trip.avgSpeedKmh.toFixed(1)} km/h</div>
+                    <div className="font-mono font-medium">{convertSpeed(trip.avgSpeedKmh).toFixed(1)} {speedUnitLabel}</div>
                   </div>
                 </div>
               </CardContent>

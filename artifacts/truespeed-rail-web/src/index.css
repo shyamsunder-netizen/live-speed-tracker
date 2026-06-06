@@ -115,6 +115,12 @@
   --chart-4: 0 80% 55%;
   --chart-5: 280 80% 60%;
 
+  --speed-zone-0: 220 100% 60%;
+  --speed-zone-40: 145 80% 45%;
+  --speed-zone-80: 190 100% 50%;
+  --speed-zone-120: 25 100% 55%;
+  --speed-zone-180: 0 80% 55%;
+
   --app-font-sans: Arial, Roboto, sans-serif;
   --app-font-serif: Georgia, serif;
   --app-font-mono: Menlo, monospace;
