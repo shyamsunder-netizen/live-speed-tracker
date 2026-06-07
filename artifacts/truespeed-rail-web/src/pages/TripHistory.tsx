@@ -27,7 +27,7 @@ export default function TripHistory() {
   const convertSpeed = (kmh: number) => speedUnit === "mph" ? kmh * 0.621371 : kmh;
 
   return (
-    <div className="flex-1 flex flex-col p-4 gap-4 w-full max-w-md mx-auto">
+    <div className="flex-1 flex flex-col p-4 gap-4 w-full max-w-screen-xl mx-auto px-4 md:px-6 xl:px-8 pb-20">
       <div className="flex justify-between items-center mb-2">
         <h1 className="text-xl font-bold tracking-tight text-primary uppercase">JOURNEY LOG</h1>
         
@@ -55,7 +55,7 @@ export default function TripHistory() {
           </CardContent>
         </Card>
       ) : (
-        <div className="flex flex-col gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           {trips.map((trip) => (
             <Card key={trip.id} className="bg-card/50 border-border/50">
               <CardContent className="p-4 flex flex-col gap-3">

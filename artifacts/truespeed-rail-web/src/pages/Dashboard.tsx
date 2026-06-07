@@ -110,147 +110,179 @@ export default function Dashboard() {
   );
 
   return (
-    <div className="flex-1 flex flex-col p-4 gap-4 w-full max-w-md mx-auto relative pb-20">
+    <div className="flex-1 flex flex-col w-full max-w-screen-xl mx-auto px-4 md:px-6 xl:px-8 py-4 gap-4 relative pb-20">
       <AnimatePresence>
         {isFullscreen && <FullscreenView />}
       </AnimatePresence>
 
       {/* Header */}
-      <div className="flex justify-between items-center mb-2">
-        <h1 className="text-lg font-bold tracking-tight text-primary uppercase">LIVE SPEED TRACKER</h1>
-        <Button 
-          variant={gnss.isTracking ? "destructive" : "default"}
-          onClick={gnss.isTracking ? stopTracking : startTracking}
-          data-testid="button-toggle-tracking"
-          size="sm"
-        >
-          {gnss.isTracking ? 'Stop Tracking' : 'Start Tracking'}
-        </Button>
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+        <h1 className="text-lg md:text-xl font-bold tracking-tight text-primary uppercase">LIVE SPEED TRACKER</h1>
+        <div className="flex items-center gap-3">
+          <Badge variant="outline" className={`font-mono px-2 py-0.5 text-xs ${gpsBadge.color} bg-card`}>
+            <span className={`w-1.5 h-1.5 rounded-full mr-1.5 ${gpsBadge.dot}`} />
+            {gpsBadge.text}
+          </Badge>
+          <Button 
+            variant={gnss.isTracking ? "destructive" : "default"}
+            onClick={gnss.isTracking ? stopTracking : startTracking}
+            data-testid="button-toggle-tracking"
+            size="sm"
+          >
+            {gnss.isTracking ? 'Stop Tracking' : 'Start Tracking'}
+          </Button>
+        </div>
       </div>
 
-      {/* GPS Status */}
-      <div className="flex justify-center -mb-2 z-10">
-        <Badge variant="outline" className={`font-mono px-2 py-0.5 text-xs ${gpsBadge.color} bg-card`}>
-          <span className={`w-1.5 h-1.5 rounded-full mr-1.5 ${gpsBadge.dot}`} />
-          {gpsBadge.text}
-        </Badge>
-      </div>
-
-      {/* Main Instrument Cluster */}
-      <Card className="border-border/50 shadow-md relative overflow-hidden bg-card/80 backdrop-blur-sm">
-        <Button 
-          variant="ghost" 
-          size="icon" 
-          className="absolute top-2 right-2 h-8 w-8 text-muted-foreground z-10"
-          onClick={() => setIsFullscreen(true)}
-          data-testid="button-enter-fullscreen"
-        >
-          <Maximize size={16} />
-        </Button>
-        <CardContent className="p-4 pt-6 flex flex-col items-center">
-          <Speedometer
-            speedDisplay={displaySpeed}
-            maxSpeedDisplay={speedUnit === 'mph' ? 180 : 300}
-            isTracking={gnss.isTracking}
-            isReliable={gnss.isReliable}
-            unitLabel={unitLabel}
-          />
-        </CardContent>
-      </Card>
-
-      {/* Detection Badges */}
-      {gnss.isTracking && (gnss.isTrainMode || gnss.isAtStation || gnss.isInTunnel) && (
-        <div className="flex flex-wrap gap-2 justify-center">
-          {gnss.isInTunnel && (
-            <Badge className="bg-destructive/20 text-destructive border-destructive/30 uppercase text-[10px]">
-              <AlertTriangle size={12} className="mr-1" /> GNSS SIGNAL LOST
-            </Badge>
-          )}
-          {gnss.isTrainMode && (
-            <Badge className="bg-primary/20 text-primary border-primary/30 uppercase text-[10px]">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary mr-1" /> TRAIN MODE ACTIVE
-            </Badge>
-          )}
-          {gnss.isAtStation && (
-            <Badge className="bg-warning/20 text-warning border-warning/30 uppercase text-[10px]">
-              <span className="w-1.5 h-1.5 rounded-full bg-warning mr-1" /> AT STATION
-            </Badge>
-          )}
-        </div>
-      )}
-
-      {/* Analytics Grid */}
-      {gnss.isTracking && (
-        <div className="grid grid-cols-3 gap-2">
-          <Card className="bg-card/50">
-            <CardContent className="p-2 flex flex-col gap-0.5 text-center items-center">
-              <div className="text-[10px] text-muted-foreground font-bold tracking-wider uppercase">Distance</div>
-              <div className="font-mono text-sm font-semibold">{formatDistance(gnss.distanceM)}</div>
-            </CardContent>
-          </Card>
-          <Card className="bg-card/50">
-            <CardContent className="p-2 flex flex-col gap-0.5 text-center items-center">
-              <div className="text-[10px] text-muted-foreground font-bold tracking-wider uppercase">Accuracy</div>
-              <div className="font-mono text-sm font-semibold">±{gnss.accuracyM.toFixed(0)}m</div>
-            </CardContent>
-          </Card>
-          <Card className="bg-card/50">
-            <CardContent className="p-2 flex flex-col gap-0.5 text-center items-center">
-              <div className="text-[10px] text-muted-foreground font-bold tracking-wider uppercase">Confidence</div>
-              <div className="font-mono text-sm font-semibold">{gnss.confidenceScore}%</div>
-            </CardContent>
-          </Card>
-        </div>
-      )}
-
-      {/* Trip Section */}
-      {gnss.isTracking && (
-        <Card className="border-border/50 bg-card/60">
-          <CardContent className="p-4 flex flex-col gap-3">
-            <div className="flex justify-between items-center border-b border-border/50 pb-2">
-              <h2 className="font-bold uppercase tracking-wider text-xs text-muted-foreground">Trip Session</h2>
-              {currentTrip ? (
-                <Button size="sm" variant="destructive" onClick={endTrip} data-testid="button-end-trip" className="h-7 text-xs">
-                  <Square size={12} className="mr-1.5" /> End Trip
-                </Button>
-              ) : (
-                <Button size="sm" onClick={startTrip} data-testid="button-start-trip" className="h-7 text-xs">
-                  <Play size={12} className="mr-1.5" /> Start Trip
-                </Button>
+      <div className="flex flex-col xl:flex-row gap-6 w-full">
+        {/* Left Column */}
+        <div className="flex flex-col gap-4 xl:w-1/2">
+          {/* Detection Badges */}
+          {gnss.isTracking && (gnss.isTrainMode || gnss.isAtStation || gnss.isInTunnel) && (
+            <div className="flex flex-wrap gap-2">
+              {gnss.isInTunnel && (
+                <Badge className="bg-destructive/20 text-destructive border-destructive/30 uppercase text-[10px]">
+                  <AlertTriangle size={12} className="mr-1" /> GNSS SIGNAL LOST
+                </Badge>
+              )}
+              {gnss.isTrainMode && (
+                <Badge className="bg-primary/20 text-primary border-primary/30 uppercase text-[10px]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary mr-1" /> TRAIN MODE ACTIVE
+                </Badge>
+              )}
+              {gnss.isAtStation && (
+                <Badge className="bg-warning/20 text-warning border-warning/30 uppercase text-[10px]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-warning mr-1" /> AT STATION
+                </Badge>
               )}
             </div>
+          )}
 
-            {currentTrip ? (
-              <div className="grid grid-cols-2 gap-y-3 gap-x-4">
-                <div className="flex flex-col gap-0.5">
-                  <div className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider flex items-center gap-1">
-                    <Clock size={10} /> Duration
-                  </div>
-                  <div className="font-mono text-base">{formatDuration(now - currentTrip.startTime)}</div>
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <div className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider flex items-center gap-1">
-                    <Crosshair size={10} /> Distance
-                  </div>
-                  <div className="font-mono text-base">{formatDistance(currentTrip.totalDistanceM)}</div>
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <div className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Max Speed</div>
-                  <div className="font-mono text-base">{displayMaxSpeed.toFixed(1)} <span className="text-[10px] text-muted-foreground">{unitLabel}</span></div>
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <div className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Avg Speed</div>
-                  <div className="font-mono text-base">{displayAvgSpeed.toFixed(1)} <span className="text-[10px] text-muted-foreground">{unitLabel}</span></div>
-                </div>
+          {/* Main Instrument Cluster */}
+          <Card className="border-border/50 shadow-md relative overflow-hidden bg-card/80 backdrop-blur-sm">
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              className="absolute top-2 right-2 h-8 w-8 text-muted-foreground z-10"
+              onClick={() => setIsFullscreen(true)}
+              data-testid="button-enter-fullscreen"
+            >
+              <Maximize size={16} />
+            </Button>
+            <CardContent className="p-4 pt-6 flex flex-col items-center">
+              <Speedometer
+                speedDisplay={displaySpeed}
+                maxSpeedDisplay={speedUnit === 'mph' ? 180 : 300}
+                isTracking={gnss.isTracking}
+                isReliable={gnss.isReliable}
+                unitLabel={unitLabel}
+              />
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Right Column */}
+        <div className="flex flex-col gap-4 xl:w-1/2">
+          {/* Analytics Grid - Always Visible */}
+          <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-4 gap-3">
+            <Card className="bg-card/50">
+              <CardContent className="p-2 flex flex-col gap-0.5 text-center items-center">
+                <div className="text-[10px] text-muted-foreground font-bold tracking-wider uppercase">Accuracy</div>
+                <div className="font-mono text-sm font-semibold">±{gnss.accuracyM.toFixed(0)}m</div>
+              </CardContent>
+            </Card>
+            <Card className="bg-card/50">
+              <CardContent className="p-2 flex flex-col gap-0.5 text-center items-center">
+                <div className="text-[10px] text-muted-foreground font-bold tracking-wider uppercase">Confidence</div>
+                <div className="font-mono text-sm font-semibold">{gnss.confidenceScore}%</div>
+              </CardContent>
+            </Card>
+            <Card className="bg-card/50">
+              <CardContent className="p-2 flex flex-col gap-0.5 text-center items-center">
+                <div className="text-[10px] text-muted-foreground font-bold tracking-wider uppercase">Raw GPS</div>
+                <div className="font-mono text-sm font-semibold">{(speedUnit === 'mph' ? gnss.rawSpeedKmh * 0.621371 : gnss.rawSpeedKmh).toFixed(1)} {unitLabel}</div>
+              </CardContent>
+            </Card>
+            <Card className="bg-card/50">
+              <CardContent className="p-2 flex flex-col gap-0.5 text-center items-center">
+                <div className="text-[10px] text-muted-foreground font-bold tracking-wider uppercase">GPS Status</div>
+                <div className="font-mono text-sm font-semibold">{gnss.gpsQuality}</div>
+              </CardContent>
+            </Card>
+            <Card className="bg-card/50">
+              <CardContent className="p-2 flex flex-col gap-0.5 text-center items-center">
+                <div className="text-[10px] text-muted-foreground font-bold tracking-wider uppercase">Max Speed</div>
+                <div className="font-mono text-sm font-semibold">{currentTrip ? displayMaxSpeed.toFixed(1) + " " + unitLabel : "0.0 " + unitLabel}</div>
+              </CardContent>
+            </Card>
+            <Card className="bg-card/50">
+              <CardContent className="p-2 flex flex-col gap-0.5 text-center items-center">
+                <div className="text-[10px] text-muted-foreground font-bold tracking-wider uppercase">Avg Speed</div>
+                <div className="font-mono text-sm font-semibold">{currentTrip ? displayAvgSpeed.toFixed(1) + " " + unitLabel : "0.0 " + unitLabel}</div>
+              </CardContent>
+            </Card>
+            <Card className="bg-card/50">
+              <CardContent className="p-2 flex flex-col gap-0.5 text-center items-center">
+                <div className="text-[10px] text-muted-foreground font-bold tracking-wider uppercase">Distance</div>
+                <div className="font-mono text-sm font-semibold">{formatDistance(gnss.distanceM)}</div>
+              </CardContent>
+            </Card>
+            <Card className="bg-card/50">
+              <CardContent className="p-2 flex flex-col gap-0.5 text-center items-center">
+                <div className="text-[10px] text-muted-foreground font-bold tracking-wider uppercase">Duration</div>
+                <div className="font-mono text-sm font-semibold">{currentTrip ? formatDuration(now - currentTrip.startTime) : "00:00:00"}</div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Trip Section */}
+          <Card className="border-border/50 bg-card/60">
+            <CardContent className="p-4 flex flex-col gap-3">
+              <div className="flex justify-between items-center border-b border-border/50 pb-2">
+                <h2 className="font-bold uppercase tracking-wider text-xs text-muted-foreground">Trip Session</h2>
+                {currentTrip ? (
+                  <Button size="sm" variant="destructive" onClick={endTrip} data-testid="button-end-trip" className="h-7 text-xs">
+                    <Square size={12} className="mr-1.5" /> End Trip
+                  </Button>
+                ) : (
+                  <Button size="sm" onClick={startTrip} data-testid="button-start-trip" className="h-7 text-xs">
+                    <Play size={12} className="mr-1.5" /> Start Trip
+                  </Button>
+                )}
               </div>
-            ) : (
-              <div className="text-center py-2 text-muted-foreground text-xs">
-                No active trip.
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      )}
+
+              {currentTrip ? (
+                <div className="grid grid-cols-2 gap-y-3 gap-x-4">
+                  <div className="flex flex-col gap-0.5">
+                    <div className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider flex items-center gap-1">
+                      <Clock size={10} /> Duration
+                    </div>
+                    <div className="font-mono text-base">{formatDuration(now - currentTrip.startTime)}</div>
+                  </div>
+                  <div className="flex flex-col gap-0.5">
+                    <div className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider flex items-center gap-1">
+                      <Crosshair size={10} /> Distance
+                    </div>
+                    <div className="font-mono text-base">{formatDistance(currentTrip.totalDistanceM)}</div>
+                  </div>
+                  <div className="flex flex-col gap-0.5">
+                    <div className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Max Speed</div>
+                    <div className="font-mono text-base">{displayMaxSpeed.toFixed(1)} <span className="text-[10px] text-muted-foreground">{unitLabel}</span></div>
+                  </div>
+                  <div className="flex flex-col gap-0.5">
+                    <div className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Avg Speed</div>
+                    <div className="font-mono text-base">{displayAvgSpeed.toFixed(1)} <span className="text-[10px] text-muted-foreground">{unitLabel}</span></div>
+                  </div>
+                </div>
+              ) : (
+                <div className="text-center py-2 text-muted-foreground text-xs">
+                  No active trip.
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+      </div>
 
       {/* Journey Complete Overlay */}
       <AnimatePresence>
@@ -259,7 +291,7 @@ export default function Dashboard() {
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 50 }}
-            className="fixed inset-x-4 bottom-20 z-40 bg-card border border-border shadow-2xl rounded-xl p-5"
+            className="fixed inset-x-4 bottom-20 z-40 bg-card border border-border shadow-2xl rounded-xl p-5 md:max-w-md md:mx-auto md:left-0 md:right-0"
           >
             <div className="flex justify-between items-center mb-4">
               <h3 className="font-bold text-lg text-primary uppercase">Journey Complete</h3>

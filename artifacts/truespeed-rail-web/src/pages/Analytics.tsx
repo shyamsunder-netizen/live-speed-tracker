@@ -40,7 +40,7 @@ export default function Analytics() {
   })();
 
   return (
-    <div className="flex-1 flex flex-col p-4 gap-4 w-full max-w-3xl mx-auto overflow-y-auto">
+    <div className="flex-1 flex flex-col p-4 gap-4 w-full max-w-screen-xl mx-auto px-4 md:px-6 xl:px-8 overflow-y-auto pb-20">
       <div className="flex justify-between items-center mb-2">
         <h1 className="text-xl font-bold tracking-tight text-primary uppercase">Analytics</h1>
       </div>
@@ -98,12 +98,12 @@ export default function Analytics() {
         </Card>
       ) : (
         <div className="flex flex-col gap-6 mt-2">
-          {/* Speed Chart */}
+          {/* Speed Chart - Full Width */}
           <Card className="p-4 bg-card/80 border-border/50">
             <h3 className="text-sm font-semibold mb-4 text-muted-foreground flex items-center gap-2">
               <Gauge size={16} /> SPEED VS TIME ({speedUnitLabel})
             </h3>
-            <div className="h-48 w-full">
+            <div className="h-48 xl:h-72 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={data}>
                   <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
@@ -120,49 +120,51 @@ export default function Analytics() {
             </div>
           </Card>
 
-          {/* Accuracy Chart */}
-          <Card className="p-4 bg-card/80 border-border/50">
-            <h3 className="text-sm font-semibold mb-4 text-muted-foreground flex items-center gap-2">
-              <Activity size={16} /> GPS ACCURACY (m, lower is better)
-            </h3>
-            <div className="h-48 w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={data}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
-                  <XAxis dataKey="time" stroke="hsl(var(--muted-foreground))" fontSize={10} minTickGap={30} />
-                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={10} width={30} />
-                  <Tooltip
-                    contentStyle={{ backgroundColor: "hsl(var(--card))", borderColor: "hsl(var(--border))", color: "hsl(var(--foreground))" }}
-                    itemStyle={{ color: "hsl(var(--warning))" }}
-                    labelStyle={{ color: "hsl(var(--muted-foreground))" }}
-                  />
-                  <Line type="step" dataKey="accuracy" stroke="hsl(var(--warning))" strokeWidth={2} dot={false} isAnimationActive={false} />
-                </LineChart>
-              </ResponsiveContainer>
-            </div>
-          </Card>
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+            {/* Accuracy Chart */}
+            <Card className="p-4 bg-card/80 border-border/50">
+              <h3 className="text-sm font-semibold mb-4 text-muted-foreground flex items-center gap-2">
+                <Activity size={16} /> GPS ACCURACY (m, lower is better)
+              </h3>
+              <div className="h-48 xl:h-72 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={data}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
+                    <XAxis dataKey="time" stroke="hsl(var(--muted-foreground))" fontSize={10} minTickGap={30} />
+                    <YAxis stroke="hsl(var(--muted-foreground))" fontSize={10} width={30} />
+                    <Tooltip
+                      contentStyle={{ backgroundColor: "hsl(var(--card))", borderColor: "hsl(var(--border))", color: "hsl(var(--foreground))" }}
+                      itemStyle={{ color: "hsl(var(--warning))" }}
+                      labelStyle={{ color: "hsl(var(--muted-foreground))" }}
+                    />
+                    <Line type="step" dataKey="accuracy" stroke="hsl(var(--warning))" strokeWidth={2} dot={false} isAnimationActive={false} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+            </Card>
 
-          {/* Distance Chart */}
-          <Card className="p-4 bg-card/80 border-border/50">
-            <h3 className="text-sm font-semibold mb-4 text-muted-foreground flex items-center gap-2">
-              <Route size={16} /> CUMULATIVE DISTANCE (km)
-            </h3>
-            <div className="h-48 w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={data}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
-                  <XAxis dataKey="time" stroke="hsl(var(--muted-foreground))" fontSize={10} minTickGap={30} />
-                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={10} width={30} />
-                  <Tooltip
-                    contentStyle={{ backgroundColor: "hsl(var(--card))", borderColor: "hsl(var(--border))", color: "hsl(var(--foreground))" }}
-                    itemStyle={{ color: "hsl(var(--success))" }}
-                    labelStyle={{ color: "hsl(var(--muted-foreground))" }}
-                  />
-                  <Line type="monotone" dataKey="distanceKm" stroke="hsl(var(--success))" strokeWidth={2} dot={false} isAnimationActive={false} />
-                </LineChart>
-              </ResponsiveContainer>
-            </div>
-          </Card>
+            {/* Distance Chart */}
+            <Card className="p-4 bg-card/80 border-border/50">
+              <h3 className="text-sm font-semibold mb-4 text-muted-foreground flex items-center gap-2">
+                <Route size={16} /> CUMULATIVE DISTANCE (km)
+              </h3>
+              <div className="h-48 xl:h-72 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={data}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
+                    <XAxis dataKey="time" stroke="hsl(var(--muted-foreground))" fontSize={10} minTickGap={30} />
+                    <YAxis stroke="hsl(var(--muted-foreground))" fontSize={10} width={30} />
+                    <Tooltip
+                      contentStyle={{ backgroundColor: "hsl(var(--card))", borderColor: "hsl(var(--border))", color: "hsl(var(--foreground))" }}
+                      itemStyle={{ color: "hsl(var(--success))" }}
+                      labelStyle={{ color: "hsl(var(--muted-foreground))" }}
+                    />
+                    <Line type="monotone" dataKey="distanceKm" stroke="hsl(var(--success))" strokeWidth={2} dot={false} isAnimationActive={false} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+            </Card>
+          </div>
         </div>
       )}
       <Footer />

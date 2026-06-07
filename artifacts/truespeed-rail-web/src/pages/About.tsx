@@ -4,7 +4,7 @@ import { Github, Linkedin, ShieldCheck, Info, Navigation, Activity } from "lucid
 
 export default function About() {
   return (
-    <div className="flex-1 flex flex-col p-4 gap-6 w-full max-w-md mx-auto overflow-y-auto">
+    <div className="flex-1 flex flex-col p-4 gap-6 w-full max-w-2xl mx-auto px-4 md:px-6 overflow-y-auto pb-20">
       <div className="flex flex-col items-center justify-center py-6 text-center">
         <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 text-primary">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

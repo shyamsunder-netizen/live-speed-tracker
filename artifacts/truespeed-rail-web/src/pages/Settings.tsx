@@ -25,7 +25,7 @@ export default function Settings() {
   };
 
   return (
-    <div className="flex-1 flex flex-col p-4 gap-6 w-full max-w-md mx-auto overflow-y-auto">
+    <div className="flex-1 flex flex-col p-4 gap-6 w-full max-w-2xl mx-auto px-4 md:px-6 overflow-y-auto pb-20">
       <div className="flex justify-between items-center mb-2">
         <h1 className="text-xl font-bold tracking-tight text-primary uppercase">Settings</h1>
       </div>
