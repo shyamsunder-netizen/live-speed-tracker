@@ -5,6 +5,7 @@ import { MapContainer, TileLayer, Polyline, Marker, useMap } from "react-leaflet
 import { useGnss } from "@/context/GnssContext";
 import { Card, CardContent } from "@/components/ui/card";
 import { Route } from "lucide-react";
+import Footer from "@/components/Footer";
 
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerIcon from "leaflet/dist/images/marker-icon.png";
@@ -67,6 +68,9 @@ export default function LiveMap() {
           <MapUpdater position={currentPos} />
         </MapContainer>
       )}
+      <div className="z-10 bg-background/80 backdrop-blur-sm pointer-events-auto">
+        <Footer />
+      </div>
     </div>
   );
 }

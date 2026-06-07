@@ -3,6 +3,7 @@ import { useSettings } from "@/context/SettingsContext";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Download, Trash2, Route, Clock, Calendar, Gauge, FileJson } from "lucide-react";
+import Footer from "@/components/Footer";
 
 function formatDuration(ms: number) {
   const totalSeconds = Math.floor(ms / 1000);
@@ -105,6 +106,7 @@ export default function TripHistory() {
           ))}
         </div>
       )}
+      <Footer />
     </div>
   );
 }

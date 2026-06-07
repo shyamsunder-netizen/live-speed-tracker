@@ -1,0 +1,391 @@
+Upgrade and rebrand the entire application into a premium production-grade GPS speed tracking platform.
+
+APPLICATION NAME:
+LIVE SPEED TRACKER
+
+IMPORTANT:
+Do NOT modify the existing GPS engine, Kalman filter, confidence engine, filtering logic, or speed calculations.
+
+Only add features, improve UI, improve UX, and add production-ready functionality.
+
+==================================================
+BRANDING
+========
+
+Replace all instances of:
+
+TRUESPEED
+TrueSpeed Rail
+
+with:
+
+LIVE SPEED TRACKER
+
+==================================================
+BROWSER TAB
+===========
+
+Change browser title to:
+
+Live Speed Tracker
+
+==================================================
+PWA SETTINGS
+============
+
+Manifest:
+
+name: Live Speed Tracker
+
+short_name: LST
+
+description:
+Professional GPS Speed Tracking Application
+
+theme_color: #00D4FF
+
+background_color: #050505
+
+==================================================
+FAVICON
+=======
+
+Create a premium favicon.
+
+Design:
+
+* Circular speedometer
+* GPS pin integrated into speedometer
+* Cyan blue accent
+* Dark background
+* Modern minimal design
+
+Generate:
+
+favicon.ico
+favicon-16x16.png
+favicon-32x32.png
+apple-touch-icon.png
+android-chrome-192x192.png
+android-chrome-512x512.png
+
+==================================================
+SPLASH SCREEN
+=============
+
+Display:
+
+LIVE SPEED TRACKER
+
+Professional GPS Speed Tracking
+
+==================================================
+GPS STATUS SYSTEM
+=================
+
+Add GPS signal quality badge above the speedometer.
+
+Display:
+
+🟢 GPS EXCELLENT
+🟡 GPS GOOD
+🟠 GPS MODERATE
+🔴 GPS POOR
+
+Rules:
+
+Excellent:
+Accuracy < 5m
+
+Good:
+Accuracy 5–10m
+
+Moderate:
+Accuracy 10–15m
+
+Poor:
+Accuracy > 15m
+
+==================================================
+SMART SPEED DISPLAY
+===================
+
+When GPS confidence is too low:
+
+Display:
+
+---
+
+instead of speed.
+
+Show:
+
+Waiting For Reliable GPS Signal
+
+Do not display fake speed values.
+
+Do not display fake zero values.
+
+==================================================
+TRAIN MODE
+==========
+
+Automatic detection.
+
+Conditions:
+
+Speed > 30 km/h
+
+Continuous movement
+
+Stable direction
+
+When active:
+
+Show:
+
+🚆 TRAIN MODE ACTIVE
+
+Provide railway-focused dashboard.
+
+==================================================
+STATION DETECTION
+=================
+
+Conditions:
+
+Speed < 2 km/h
+
+For 30 seconds
+
+Show:
+
+🚉 AT STATION
+
+==================================================
+TUNNEL DETECTION
+================
+
+Detect:
+
+* GPS signal loss
+* Satellite loss
+* Poor accuracy
+
+Show:
+
+⚠ GNSS SIGNAL LOST
+
+Recover smoothly without speed spikes.
+
+==================================================
+PREMIUM SPEEDOMETER
+===================
+
+Upgrade speedometer.
+
+Features:
+
+* Animated needle
+* Glow follows needle
+* Dynamic color zones
+* Smooth transitions
+* Large digital center display
+
+Color Zones:
+
+0–40 km/h = Blue
+
+40–80 km/h = Green
+
+80–120 km/h = Cyan
+
+120–180 km/h = Orange
+
+180+ km/h = Red
+
+==================================================
+FULL SCREEN MODE
+================
+
+Add immersive speedometer mode.
+
+Features:
+
+* Full-screen speedometer
+* Hide navigation
+* Hide dashboard cards
+* Landscape support
+* One tap activate
+* One tap exit
+
+==================================================
+TRIP ANALYTICS
+==============
+
+Add:
+
+* Maximum Speed
+* Average Speed
+* Distance Travelled
+* Journey Duration
+* GPS Accuracy
+* Confidence Score
+
+Update in real time.
+
+==================================================
+LIVE MAP
+========
+
+Add live map.
+
+Display:
+
+* Current location
+* Route history
+* Route path
+* Current marker
+
+Use dark theme map.
+
+==================================================
+TRIP HISTORY
+============
+
+Store trips locally.
+
+Save:
+
+* Date
+* Start Time
+* End Time
+* Duration
+* Distance
+* Maximum Speed
+* Average Speed
+
+Allow:
+
+* View history
+* Delete single trip
+* Clear all history
+
+==================================================
+EXPORT SYSTEM
+=============
+
+Allow export:
+
+* CSV
+* JSON
+
+Include:
+
+* Speed Logs
+* Journey Data
+* Statistics
+
+==================================================
+ANALYTICS PAGE
+==============
+
+Create premium analytics dashboard.
+
+Charts:
+
+* Speed vs Time
+* Distance vs Time
+* Accuracy vs Time
+* Journey Statistics
+
+==================================================
+SETTINGS PAGE
+=============
+
+Options:
+
+* Dark Mode
+* Speed Units (km/h, mph)
+* Auto Start Tracking
+* Export Data
+* Reset Data
+* Clear History
+
+==================================================
+FOOTER
+======
+
+Remove all Replit references.
+
+Display:
+
+© 2026 Live Speed Tracker
+
+Developed by Shyam Sunder
+
+Add:
+
+* GitHub Icon
+* LinkedIn Icon
+
+Requirements:
+
+* Open in new tab
+* Premium modern styling
+* Responsive
+* Dark theme compatible
+* Small elegant appearance
+* Subtle hover effects
+* Mobile friendly
+* Accessible
+
+Display footer on:
+
+* Every page
+* About page
+
+Keep footer professional and understated.
+
+==================================================
+ABOUT PAGE
+==========
+
+Application:
+Live Speed Tracker
+
+Version:
+1.0
+
+Description:
+Professional real-time GPS speed monitoring and trip analytics platform.
+
+Show:
+
+* Features
+* GPS Accuracy Information
+* Privacy Information
+* Developer Information
+
+==================================================
+DEPLOYMENT
+==========
+
+Prepare for independent deployment.
+
+Remove:
+
+* Replit branding
+* Replit logos
+* Replit metadata
+* Replit references
+
+Generate production-ready assets and metadata.
+
+==================================================
+FINAL GOAL
+==========
+
+The application should look and feel like a premium paid GPS tracking application available on the App Store or Play Store.
+
+Maintain all existing GPS accuracy logic while adding these features.

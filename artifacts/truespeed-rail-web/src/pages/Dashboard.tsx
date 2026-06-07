@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Play, Square, Maximize, Minimize, AlertTriangle, Download, Share, Crosshair, Clock } from "lucide-react";
 import Speedometer from "@/components/Speedometer";
+import Footer from "@/components/Footer";
 
 function formatDuration(ms: number) {
   const totalSeconds = Math.floor(ms / 1000);
@@ -299,6 +300,7 @@ export default function Dashboard() {
           </motion.div>
         )}
       </AnimatePresence>
+      <Footer />
     </div>
   );
 }

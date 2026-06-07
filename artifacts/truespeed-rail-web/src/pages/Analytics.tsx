@@ -3,6 +3,7 @@ import { useSettings } from "@/context/SettingsContext";
 import { Card, CardContent } from "@/components/ui/card";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { BarChart2, Route, Clock, Gauge, Activity } from "lucide-react";
+import Footer from "@/components/Footer";
 
 function fmtTime(epochMs: number): string {
   const d = new Date(epochMs);
@@ -164,6 +165,7 @@ export default function Analytics() {
           </Card>
         </div>
       )}
+      <Footer />
     </div>
   );
 }
